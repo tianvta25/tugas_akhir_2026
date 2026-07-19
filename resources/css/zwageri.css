@@ -1,0 +1,536 @@
+/* ══════════════════════════════════════════════════════
+   ZWAGERI GENERATION — Global Style
+   File ini: resources/css/zwageri.css
+   Import di app.css dengan: @import './zwageri.css';
+══════════════════════════════════════════════════════ */
+
+/* ── Google Font: Inter ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+    --zw-green-dark:    #1B4332;   /* hijau tua — teks utama, navbar, tombol */
+    --zw-green-medium:  #2D6A4F;   /* hijau medium — hover, border aktif */
+    --zw-green-accent:  #52A06C;   /* hijau aksen — icon, badge, link */
+    --zw-green-light:   #A8D5B8;   /* hijau muda — border halus, divider */
+    --zw-green-pastel:  #D6EFE0;   /* hijau pastel — background card */
+    --zw-green-bg:      #F0F8F3;   /* background halaman */
+    --zw-white:         #ffffff;
+    --zw-text-dark:     #1A1A1A;
+    --zw-text-muted:    #6B7280;
+    --zw-text-light:    #9CA3AF;
+}
+
+/* ══════════════════════════════════════════════════════
+   GLOBAL RESET & BASE
+══════════════════════════════════════════════════════ */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--zw-text-dark);
+    background-color: var(--zw-green-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ══════════════════════════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════════════════════════ */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--zw-green-dark);
+    margin-bottom: 0.5em;
+}
+
+h1 { font-size: 2.5rem;  font-weight: 800; }   /* 40px */
+h2 { font-size: 1.875rem; font-weight: 700; }  /* 30px */
+h3 { font-size: 1.375rem; font-weight: 600; }  /* 22px */
+h4 { font-size: 1.125rem; font-weight: 600; }  /* 18px */
+h5 { font-size: 1rem;     font-weight: 600; }  /* 16px */
+h6 { font-size: 0.875rem; font-weight: 600; }  /* 14px */
+
+p {
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.7;
+    color: var(--zw-text-muted);
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--zw-green-medium);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+a:hover { color: var(--zw-green-dark); }
+
+/* Label kecil / caption */
+.zw-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--zw-green-accent);
+}
+
+/* Section title */
+.zw-section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--zw-green-dark);
+    margin-bottom: 0.5rem;
+}
+.zw-section-sub {
+    font-size: 0.9375rem;
+    color: var(--zw-text-muted);
+    margin-bottom: 2.5rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════════════════ */
+.zw-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 1.5rem;
+    height: 46px;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    white-space: nowrap;
+}
+.zw-btn:active { transform: scale(0.97); }
+
+/* Primary */
+.zw-btn-primary {
+    background: var(--zw-green-dark);
+    color: #fff;
+}
+.zw-btn-primary:hover {
+    background: var(--zw-green-medium);
+    color: #fff;
+}
+
+/* Secondary / outline */
+.zw-btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--zw-green-medium);
+    color: var(--zw-green-medium);
+}
+.zw-btn-outline:hover {
+    background: var(--zw-green-pastel);
+    color: var(--zw-green-dark);
+}
+
+/* Ghost (untuk di atas hero gelap) */
+.zw-btn-ghost {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+}
+.zw-btn-ghost:hover {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+}
+
+/* Small */
+.zw-btn-sm {
+    height: 36px;
+    padding: 0 1rem;
+    font-size: 0.8125rem;
+    border-radius: 8px;
+}
+
+/* ══════════════════════════════════════════════════════
+   CARDS
+══════════════════════════════════════════════════════ */
+.zw-card {
+    background: var(--zw-white);
+    border: 1px solid var(--zw-green-light);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.zw-card:hover {
+    box-shadow: 0 8px 28px rgba(27, 67, 50, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Card dengan accent border kiri */
+.zw-card-accent {
+    border-left: 3px solid var(--zw-green-medium);
+}
+
+/* ══════════════════════════════════════════════════════
+   BADGES & PILLS
+══════════════════════════════════════════════════════ */
+.zw-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+.zw-badge-green {
+    background: var(--zw-green-pastel);
+    color: var(--zw-green-dark);
+    border: 1px solid var(--zw-green-light);
+}
+.zw-badge-dark {
+    background: var(--zw-green-dark);
+    color: #fff;
+}
+
+/* ══════════════════════════════════════════════════════
+   FORM ELEMENTS
+══════════════════════════════════════════════════════ */
+.zw-input {
+    width: 100%;
+    height: 46px;
+    border: 1.5px solid var(--zw-green-light);
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 0.9375rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--zw-text-dark);
+    background: #F7FBF8;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+.zw-input:focus {
+    border-color: var(--zw-green-medium);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+.zw-input::placeholder {
+    color: var(--zw-text-light);
+}
+
+.zw-label-form {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 6px;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION WRAPPERS
+══════════════════════════════════════════════════════ */
+.zw-section {
+    padding: 5rem 0;
+}
+.zw-section-alt {
+    background: var(--zw-green-pastel);
+}
+.zw-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════════════════════ */
+.zw-divider {
+    height: 1px;
+    background: var(--zw-green-light);
+    margin: 2rem 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--zw-green-bg); }
+::-webkit-scrollbar-thumb {
+    background: var(--zw-green-light);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--zw-green-accent); }
+
+/* ══════════════════════════════════════════════════════
+   SELECTION
+══════════════════════════════════════════════════════ */
+::selection {
+    background: var(--zw-green-pastel);
+    color: var(--zw-green-dark);
+}
+
+/* ══════════════════════════════════════════════════════
+   UTILITY
+══════════════════════════════════════════════════════ */
+.text-green-dark   { color: var(--zw-green-dark) !important; }
+.text-green-medium { color: var(--zw-green-medium) !important; }
+.text-green-accent { color: var(--zw-green-accent) !important; }
+.text-muted        { color: var(--zw-text-muted) !important; }
+.bg-green-dark     { background: var(--zw-green-dark) !important; }
+.bg-green-pastel   { background: var(--zw-green-pastel) !important; }
+.bg-green-bg       { background: var(--zw-green-bg) !important; }
+
+/* ══════════════════════════════════════════════════════
+   LANDSCAPE BINAAN
+══════════════════════════════════════════════════════ */
+
+.landscape-s {
+    position: relative;
+    padding: 90px 0;
+    background: #f7fbf8;
+    overflow: hidden;
+}
+
+.landscape-s .wrap {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* GRID */
+.landscape-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 42px;
+}
+
+/* CARD */
+.landscape-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    min-height: 190px;
+    padding: 28px 70px 28px 26px;
+
+    background: #ffffff;
+    border: 1px solid rgba(27, 67, 50, 0.12);
+    border-radius: 18px;
+
+    color: var(--zw-text-dark);
+    text-decoration: none;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.landscape-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(45, 106, 79, 0.35);
+    box-shadow: 0 18px 45px rgba(27, 67, 50, 0.12);
+    color: var(--zw-text-dark);
+}
+
+/* GARIS AKSEN */
+.landscape-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 24px;
+    bottom: 24px;
+    width: 4px;
+
+    background: var(--zw-green-medium);
+    border-radius: 0 8px 8px 0;
+
+    transform: scaleY(0.35);
+    opacity: 0;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.landscape-card:hover::before {
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+/* ICON */
+.landscape-icon {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: var(--zw-green-pastel);
+    color: var(--zw-green-dark);
+
+    font-size: 22px;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.landscape-card:hover .landscape-icon {
+    background: var(--zw-green-dark);
+    color: #ffffff;
+    transform: rotate(-4deg);
+}
+
+/* CONTENT */
+.landscape-content {
+    min-width: 0;
+    flex: 1;
+}
+
+/* LOCATION */
+.landscape-location {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: var(--zw-green-accent);
+}
+
+/* TITLE */
+.landscape-content h3 {
+    margin: 0 0 10px;
+
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.35;
+
+    color: var(--zw-green-dark);
+}
+
+/* DESCRIPTION */
+.landscape-content p {
+    margin: 0;
+
+    font-size: 0.88rem;
+    line-height: 1.65;
+
+    color: var(--zw-text-muted);
+}
+
+/* ARROW */
+.landscape-arrow {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f0f8f3;
+    color: var(--zw-green-medium);
+
+    font-size: 15px;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.landscape-card:hover .landscape-arrow {
+    transform: translate(3px, -3px);
+    background: var(--zw-green-dark);
+    color: #ffffff;
+}
+
+/* ANIMATION CLASS — supaya rv tidak menyembunyikan card */
+.landscape-card.rv {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .landscape-s {
+        padding: 72px 0;
+    }
+
+    .landscape-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .landscape-s {
+        padding: 56px 0;
+    }
+
+    .landscape-s .wrap {
+        width: min(100% - 28px, 1180px);
+    }
+
+    .landscape-grid {
+        gap: 14px;
+        margin-top: 28px;
+    }
+
+    .landscape-card {
+        min-height: auto;
+        padding: 22px 54px 22px 18px;
+        gap: 14px;
+        border-radius: 15px;
+    }
+
+    .landscape-icon {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        font-size: 18px;
+    }
+
+    .landscape-content h3 {
+        font-size: 1rem;
+    }
+
+    .landscape-content p {
+        font-size: 0.82rem;
+    }
+
+    .landscape-arrow {
+        right: 14px;
+        top: 16px;
+        width: 32px;
+        height: 32px;
+    }
+}
